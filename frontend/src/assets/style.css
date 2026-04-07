@@ -1,0 +1,81 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: 210 20% 98%;
+  --foreground: 222 47% 11%;
+  --card: 0 0% 100%;
+  --muted: 210 40% 96.1%;
+  --border: 214 32% 91%;
+  --primary: 222 47% 11%;
+  --accent: 210 40% 94%;
+  --success: 142 71% 45%;
+  --warning: 38 92% 50%;
+  --danger: 0 84% 60%;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: hsl(var(--foreground));
+  font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+  background: hsl(var(--background));
+}
+
+#root {
+  min-height: 100vh;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+::selection {
+  background: rgba(13, 148, 136, 0.22);
+}
+
+.section-shell {
+  @apply rounded-2xl border bg-white shadow-sm;
+  border-color: hsl(var(--border));
+}
+
+.field-shell {
+  @apply flex h-10 w-full rounded-md border bg-white px-3 py-2 text-sm text-foreground outline-none transition placeholder:text-slate-400 focus-visible:ring-2 focus-visible:ring-slate-950/10 disabled:cursor-not-allowed disabled:opacity-50;
+  border-color: hsl(var(--border));
+}
+
+.ghost-button {
+  @apply inline-flex items-center justify-center rounded-md border bg-white px-4 py-2 text-sm text-slate-700 transition hover:bg-slate-50;
+  border-color: hsl(var(--border));
+}
+
+.status-dot {
+  @apply inline-block h-2.5 w-2.5 rounded-full;
+}
+
+.thin-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(15, 23, 42, 0.15) transparent;
+}
+
+.thin-scrollbar::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+.thin-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(15, 23, 42, 0.16);
+  border-radius: 999px;
+}
